@@ -7,7 +7,7 @@ Drag files and folders from Obsidian's File Explorer into terminals as usable pa
 [![Desktop only](https://img.shields.io/badge/desktop-only-orange)](./manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-Workbench Drag Path makes Obsidian's File Explorer behave better in terminal-heavy workflows. Drag a note, attachment, or folder from the left file tree into a terminal, and the terminal receives the file system path instead of an Obsidian-internal drag object.
+Workbench Drag Path makes Obsidian's File Explorer behave better in terminal-heavy workflows. Drag a note, attachment, or folder from the left file tree into a terminal, and the terminal receives a terminal-friendly file system path instead of an Obsidian-internal drag object.
 
 It is designed for people who use Obsidian next to Terminal.app, iTerm2, Termy, Claude Code, Codex, Gemini CLI, shell scripts, and other local tools.
 
@@ -142,4 +142,3 @@ Before submitting to the Obsidian community plugin directory:
 ## License
 
 MIT
-
