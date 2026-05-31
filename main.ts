@@ -20,7 +20,7 @@ interface WorkbenchDragPathSettings {
 
 const DEFAULT_SETTINGS: WorkbenchDragPathSettings = {
   pathFormat: "absolute",
-  shellQuote: true,
+  shellQuote: false,
   separator: "space",
   copyToClipboardFallback: true,
   appendTrailingSpace: true,
@@ -211,7 +211,7 @@ class WorkbenchDragPathSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Shell quote paths")
-      .setDesc("Wrap paths so spaces and non-ASCII names are safe in shells.")
+      .setDesc("Wrap paths for shell safety. Disabled by default so terminal drops stay visually clean.")
       .addToggle((toggle) =>
         toggle
           .setValue(this.plugin.settings.shellQuote)
