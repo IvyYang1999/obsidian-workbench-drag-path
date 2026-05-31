@@ -40,6 +40,7 @@ export default class WorkbenchDragPathPlugin extends Plugin {
     this.registerDomEvent(document, "dragstart", this.injectDragPath, {
       capture: true,
     });
+    this.registerDomEvent(document, "dragstart", this.injectDragPath);
 
     console.log("Workbench Drag Path loaded");
   }
@@ -86,6 +87,7 @@ export default class WorkbenchDragPathPlugin extends Plugin {
     }
 
     event.dataTransfer.setData("text/plain", text);
+    event.dataTransfer.setData("Text", text);
     event.dataTransfer.setData("text/uri-list", this.buildUriList(files));
     event.dataTransfer.setData("application/x-obsidian-workbench-path", text);
     event.dataTransfer.effectAllowed = "copy";
