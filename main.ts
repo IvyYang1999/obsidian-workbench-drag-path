@@ -1,5 +1,6 @@
 import {
   App,
+  getLanguage,
   Notice,
   Plugin,
   PluginSettingTab,
@@ -24,6 +25,70 @@ const DEFAULT_SETTINGS: WorkbenchDragPathSettings = {
   separator: "space",
   copyToClipboardFallback: true,
   appendTrailingSpace: true,
+};
+
+type Locale = "en" | "zh";
+
+const TEXT: Record<
+  Locale,
+  {
+    pathFormat: string;
+    pathFormatDesc: string;
+    absolutePath: string;
+    vaultRelativePath: string;
+    shellQuotePaths: string;
+    shellQuoteDesc: string;
+    multiplePathSeparator: string;
+    multiplePathSeparatorDesc: string;
+    space: string;
+    newLine: string;
+    clipboardFallback: string;
+    clipboardFallbackDesc: string;
+    clipboardFallbackOn: string;
+    clipboardFallbackOff: string;
+    appendTrailingSpace: string;
+    appendTrailingSpaceDesc: string;
+  }
+> = {
+  en: {
+    pathFormat: "Path format",
+    pathFormatDesc: "Choose what gets inserted into terminals.",
+    absolutePath: "Absolute path",
+    vaultRelativePath: "Vault-relative path",
+    shellQuotePaths: "Shell quote paths",
+    shellQuoteDesc:
+      "Wrap paths for shell safety. Disabled by default so terminal drops stay visually clean.",
+    multiplePathSeparator: "Multiple path separator",
+    multiplePathSeparatorDesc: "Used when dragging multiple selected files or folders.",
+    space: "Space",
+    newLine: "New line",
+    clipboardFallback: "Copy to clipboard fallback",
+    clipboardFallbackDesc:
+      "Also copy the dragged path text, for terminals that ignore drop text.",
+    clipboardFallbackOn: "Workbench Drag Path will also copy dragged paths.",
+    clipboardFallbackOff: "Workbench Drag Path clipboard fallback disabled.",
+    appendTrailingSpace: "Append trailing space",
+    appendTrailingSpaceDesc:
+      "Useful when dragging paths into a command already being typed.",
+  },
+  zh: {
+    pathFormat: "路径格式",
+    pathFormatDesc: "选择拖入终端时插入的路径格式。",
+    absolutePath: "绝对路径",
+    vaultRelativePath: "Vault 相对路径",
+    shellQuotePaths: "Shell 引号包裹路径",
+    shellQuoteDesc: "为 shell 安全性包裹路径。默认关闭，让拖入终端的文本保持干净。",
+    multiplePathSeparator: "多个路径的分隔符",
+    multiplePathSeparatorDesc: "拖拽多个已选文件或文件夹时使用。",
+    space: "空格",
+    newLine: "换行",
+    clipboardFallback: "复制到剪贴板兜底",
+    clipboardFallbackDesc: "同时复制拖拽路径文本，用于忽略拖放文本的终端。",
+    clipboardFallbackOn: "Workbench Drag Path 会同时复制拖拽路径。",
+    clipboardFallbackOff: "Workbench Drag Path 剪贴板兜底已关闭。",
+    appendTrailingSpace: "追加尾随空格",
+    appendTrailingSpaceDesc: "适合把路径拖入正在输入的命令后继续输入参数。",
+  },
 };
 
 export default class WorkbenchDragPathPlugin extends Plugin {
@@ -182,6 +247,14 @@ function pathToFileUri(path: string): string {
   return `file://${encoded.startsWith("/") ? "" : "/"}${encoded}`;
 }
 
+function locale(): Locale {
+  return getLanguage().toLowerCase().startsWith("zh") ? "zh" : "en";
+}
+
+function text() {
+  return TEXT[locale()];
+}
+
 class WorkbenchDragPathSettingTab extends PluginSettingTab {
   plugin: WorkbenchDragPathPlugin;
 
@@ -194,14 +267,15 @@ class WorkbenchDragPathSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     containerEl.createEl("h2", { text: "Workbench Drag Path" });
+    const labels = text();
 
     new Setting(containerEl)
-      .setName("Path format")
-      .setDesc("Choose what gets inserted into terminals.")
+      .setName(labels.pathFormat)
+      .setDesc(labels.pathFormatDesc)
       .addDropdown((dropdown) =>
         dropdown
-          .addOption("absolute", "Absolute path")
-          .addOption("vault-relative", "Vault-relative path")
+          .addOption("absolute", labels.absolutePath)
+          .addOption("vault-relative", labels.vaultRelativePath)
           .setValue(this.plugin.settings.pathFormat)
           .onChange(async (value: PathFormat) => {
             this.plugin.settings.pathFormat = value;
@@ -210,8 +284,8 @@ class WorkbenchDragPathSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Shell quote paths")
-      .setDesc("Wrap paths for shell safety. Disabled by default so terminal drops stay visually clean.")
+      .setName(labels.shellQuotePaths)
+      .setDesc(labels.shellQuoteDesc)
       .addToggle((toggle) =>
         toggle
           .setValue(this.plugin.settings.shellQuote)
@@ -222,12 +296,12 @@ class WorkbenchDragPathSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Multiple path separator")
-      .setDesc("Used when dragging multiple selected files or folders.")
+      .setName(labels.multiplePathSeparator)
+      .setDesc(labels.multiplePathSeparatorDesc)
       .addDropdown((dropdown) =>
         dropdown
-          .addOption("space", "Space")
-          .addOption("newline", "New line")
+          .addOption("space", labels.space)
+          .addOption("newline", labels.newLine)
           .setValue(this.plugin.settings.separator)
           .onChange(async (value: PathSeparator) => {
             this.plugin.settings.separator = value;
@@ -236,25 +310,21 @@ class WorkbenchDragPathSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Copy to clipboard fallback")
-      .setDesc("Also copy the dragged path text, for terminals that ignore drop text.")
+      .setName(labels.clipboardFallback)
+      .setDesc(labels.clipboardFallbackDesc)
       .addToggle((toggle) =>
         toggle
           .setValue(this.plugin.settings.copyToClipboardFallback)
           .onChange(async (value) => {
             this.plugin.settings.copyToClipboardFallback = value;
             await this.plugin.saveSettings();
-            new Notice(
-              value
-                ? "Workbench Drag Path will also copy dragged paths."
-                : "Workbench Drag Path clipboard fallback disabled."
-            );
+            new Notice(value ? labels.clipboardFallbackOn : labels.clipboardFallbackOff);
           })
       );
 
     new Setting(containerEl)
-      .setName("Append trailing space")
-      .setDesc("Useful when dragging paths into a command already being typed.")
+      .setName(labels.appendTrailingSpace)
+      .setDesc(labels.appendTrailingSpaceDesc)
       .addToggle((toggle) =>
         toggle
           .setValue(this.plugin.settings.appendTrailingSpace)
