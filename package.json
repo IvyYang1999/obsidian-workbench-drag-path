@@ -1,8 +1,8 @@
 {
   "name": "obsidian-workbench-drag-path",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Drag Obsidian file explorer items as terminal-friendly absolute paths.",
+  "description": "Drag file explorer items as terminal-friendly absolute paths.",
   "main": "main.js",
   "scripts": {
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs",
@@ -10,7 +10,6 @@
   },
   "devDependencies": {
     "@types/node": "^20.11.30",
-    "builtin-modules": "^3.3.0",
     "esbuild": "^0.23.0",
     "obsidian": "^1.5.12",
     "typescript": "^5.4.3"

@@ -3,7 +3,7 @@
 Drag files and folders from Obsidian's File Explorer into terminals as usable path text.
 
 [![Obsidian plugin](https://img.shields.io/badge/Obsidian-Plugin-7C3AED?logo=obsidian&logoColor=white)](https://obsidian.md)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue)](./manifest.json)
+[![Version](https://img.shields.io/badge/version-0.1.1-blue)](./manifest.json)
 [![Desktop only](https://img.shields.io/badge/desktop-only-orange)](./manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 

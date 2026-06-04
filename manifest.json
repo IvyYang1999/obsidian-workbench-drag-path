@@ -1,9 +1,9 @@
 {
   "id": "workbench-drag-path",
   "name": "Workbench Drag Path",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "1.5.0",
-  "description": "Drag Obsidian file explorer items as terminal-friendly absolute paths.",
+  "description": "Drag file explorer items as terminal-friendly absolute paths.",
   "author": "IvyYang1999",
   "authorUrl": "https://github.com/IvyYang1999",
   "isDesktopOnly": true
