@@ -155,7 +155,13 @@ export default class WorkbenchDragPathPlugin extends Plugin {
     event.dataTransfer.setData("Text", text);
     event.dataTransfer.setData("text/uri-list", this.buildUriList(files));
     event.dataTransfer.setData("application/x-obsidian-workbench-path", text);
-    event.dataTransfer.effectAllowed = "copy";
+    // Use "all" instead of "copy": this dragstart also fires for Obsidian's own
+    // internal explorer drags (moving a file/folder into another folder), whose
+    // drop handler sets dropEffect = "move". Per the HTML5 drag-and-drop spec a
+    // "move" drop is rejected when effectAllowed is "copy", which silently breaks
+    // native folder moves. "all" permits both "move" (internal) and "copy"
+    // (dragging the path out to a terminal), so both workflows keep working.
+    event.dataTransfer.effectAllowed = "all";
 
     if (this.settings.copyToClipboardFallback) {
       navigator.clipboard?.writeText(text).catch(() => {
