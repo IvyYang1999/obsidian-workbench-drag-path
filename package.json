@@ -1,6 +1,6 @@
 {
   "name": "obsidian-workbench-drag-path",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Drag file explorer items as terminal-friendly absolute paths.",
   "main": "main.js",
