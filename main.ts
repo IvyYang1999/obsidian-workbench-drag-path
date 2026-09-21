@@ -11,7 +11,7 @@ import {
 type PathFormat = "absolute" | "vault-relative";
 type PathSeparator = "space" | "newline";
 
-interface WorkbenchDragPathSettings {
+interface DropAsPathSettings {
   pathFormat: PathFormat;
   shellQuote: boolean;
   separator: PathSeparator;
@@ -19,7 +19,7 @@ interface WorkbenchDragPathSettings {
   appendTrailingSpace: boolean;
 }
 
-const DEFAULT_SETTINGS: WorkbenchDragPathSettings = {
+const DEFAULT_SETTINGS: DropAsPathSettings = {
   pathFormat: "absolute",
   shellQuote: false,
   separator: "space",
@@ -65,8 +65,8 @@ const TEXT: Record<
     clipboardFallback: "Copy to clipboard fallback",
     clipboardFallbackDesc:
       "Also copy the dragged path text, for terminals that ignore drop text.",
-    clipboardFallbackOn: "Workbench Drag Path will also copy dragged paths.",
-    clipboardFallbackOff: "Workbench Drag Path clipboard fallback disabled.",
+    clipboardFallbackOn: "Drop as Path will also copy dragged paths.",
+    clipboardFallbackOff: "Drop as Path clipboard fallback disabled.",
     appendTrailingSpace: "Append trailing space",
     appendTrailingSpaceDesc:
       "Useful when dragging paths into a command already being typed.",
@@ -84,20 +84,20 @@ const TEXT: Record<
     newLine: "换行",
     clipboardFallback: "复制到剪贴板兜底",
     clipboardFallbackDesc: "同时复制拖拽路径文本，用于忽略拖放文本的终端。",
-    clipboardFallbackOn: "Workbench Drag Path 会同时复制拖拽路径。",
-    clipboardFallbackOff: "Workbench Drag Path 剪贴板兜底已关闭。",
+    clipboardFallbackOn: "Drop as Path 会同时复制拖拽路径。",
+    clipboardFallbackOff: "Drop as Path 剪贴板兜底已关闭。",
     appendTrailingSpace: "追加尾随空格",
     appendTrailingSpaceDesc: "适合把路径拖入正在输入的命令后继续输入参数。",
   },
 };
 
-export default class WorkbenchDragPathPlugin extends Plugin {
-  settings: WorkbenchDragPathSettings = DEFAULT_SETTINGS;
+export default class DropAsPathPlugin extends Plugin {
+  settings: DropAsPathSettings = DEFAULT_SETTINGS;
   private lastExplorerPath: string | null = null;
 
   async onload() {
     await this.loadSettings();
-    this.addSettingTab(new WorkbenchDragPathSettingTab(this.app, this));
+    this.addSettingTab(new DropAsPathSettingTab(this.app, this));
 
     this.registerDomEvent(document, "pointerdown", this.rememberExplorerPath, {
       capture: true,
@@ -107,11 +107,11 @@ export default class WorkbenchDragPathPlugin extends Plugin {
     });
     this.registerDomEvent(document, "dragstart", this.injectDragPath);
 
-    console.log("Workbench Drag Path loaded");
+    console.log("Drop as Path loaded");
   }
 
   onunload() {
-    console.log("Workbench Drag Path unloaded");
+    console.log("Drop as Path unloaded");
   }
 
   async loadSettings() {
@@ -261,10 +261,10 @@ function text() {
   return TEXT[locale()];
 }
 
-class WorkbenchDragPathSettingTab extends PluginSettingTab {
-  plugin: WorkbenchDragPathPlugin;
+class DropAsPathSettingTab extends PluginSettingTab {
+  plugin: DropAsPathPlugin;
 
-  constructor(app: App, plugin: WorkbenchDragPathPlugin) {
+  constructor(app: App, plugin: DropAsPathPlugin) {
     super(app, plugin);
     this.plugin = plugin;
   }
@@ -272,7 +272,7 @@ class WorkbenchDragPathSettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "Workbench Drag Path" });
+    containerEl.createEl("h2", { text: "Drop as Path" });
     const labels = text();
 
     new Setting(containerEl)

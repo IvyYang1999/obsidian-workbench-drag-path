@@ -6,7 +6,7 @@ const prod = process.argv[2] !== "--watch";
 
 const context = await esbuild.context({
   banner: {
-    js: "/* Workbench Drag Path */",
+    js: "/* Drop as Path */",
   },
   entryPoints: ["main.ts"],
   bundle: true,

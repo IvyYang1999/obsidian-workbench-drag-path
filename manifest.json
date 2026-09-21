@@ -1,6 +1,6 @@
 {
   "id": "workbench-drag-path",
-  "name": "Workbench Drag Path",
+  "name": "Drop as Path",
   "version": "0.1.3",
   "minAppVersion": "1.5.0",
   "description": "Drag file explorer items as terminal-friendly absolute paths.",

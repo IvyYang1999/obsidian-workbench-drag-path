@@ -1,13 +1,15 @@
-# Workbench Drag Path
+# Drop as Path
 
 Drag files and folders from Obsidian's File Explorer into terminals as usable path text.
 
 [![Obsidian plugin](https://img.shields.io/badge/Obsidian-Plugin-7C3AED?logo=obsidian&logoColor=white)](https://obsidian.md)
-[![Version](https://img.shields.io/badge/version-0.1.2-blue)](./manifest.json)
+[![Version](https://img.shields.io/badge/version-0.1.3-blue)](./manifest.json)
 [![Desktop only](https://img.shields.io/badge/desktop-only-orange)](./manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-Workbench Drag Path makes Obsidian's File Explorer behave better in terminal-heavy workflows. Drag a note, attachment, or folder from the left file tree into a terminal, and the terminal receives a terminal-friendly file system path instead of an Obsidian-internal drag object.
+![Drop as Path demo](./assets/demo.gif)
+
+Drop as Path makes Obsidian's File Explorer behave better in terminal-heavy workflows. Drag a note, attachment, or folder from the left file tree into a terminal, and the terminal receives a terminal-friendly file system path instead of an Obsidian-internal drag object.
 
 It is designed for people who use Obsidian next to Terminal.app, iTerm2, Termy, Claude Code, Codex, Gemini CLI, shell scripts, and other local tools.
 
@@ -15,7 +17,7 @@ It is designed for people who use Obsidian next to Terminal.app, iTerm2, Termy, 
 
 Obsidian is a strong local-first workspace, but file tree dragging is not optimized for terminal workflows. If your vault is also your project notebook, AI context library, or operating console, you often need to pass a note or folder path into a shell command.
 
-Workbench Drag Path keeps that action direct:
+Drop as Path keeps that action direct:
 
 ```text
 drag from File Explorer -> drop into terminal -> path appears
@@ -51,7 +53,7 @@ If the terminal does not accept dropped text, paste with `Cmd+V` / `Ctrl+V`. The
 
 ## Settings
 
-Open **Settings -> Community plugins -> Workbench Drag Path**.
+Open **Settings -> Community plugins -> Drop as Path**.
 
 | Setting | Default | Description |
 | --- | --- | --- |
@@ -71,7 +73,7 @@ Terminal drop behavior is controlled partly by the receiving terminal applicatio
 
 ## Privacy
 
-Workbench Drag Path runs locally inside Obsidian.
+Drop as Path runs locally inside Obsidian.
 
 - No telemetry.
 - No network requests.
@@ -89,12 +91,10 @@ Workbench Drag Path runs locally inside Obsidian.
 
 ### From Obsidian Community Plugins
 
-After approval:
-
 1. Open **Settings -> Community plugins**.
 2. Turn off **Restricted mode** if needed.
 3. Click **Browse**.
-4. Search for **Workbench Drag Path**.
+4. Search for **Drop as Path**.
 5. Install and enable the plugin.
 
 ### Manual install
@@ -107,7 +107,7 @@ After approval:
 ```
 
 3. Reload Obsidian.
-4. Enable **Workbench Drag Path** in **Settings -> Community plugins**.
+4. Enable **Drop as Path** in **Settings -> Community plugins**.
 
 ## Development
 
