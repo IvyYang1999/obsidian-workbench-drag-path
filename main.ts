@@ -1,6 +1,6 @@
 import {
   App,
-  getLanguage,
+  moment,
   Notice,
   Plugin,
   PluginSettingTab,
@@ -254,7 +254,7 @@ function pathToFileUri(path: string): string {
 }
 
 function locale(): Locale {
-  return getLanguage().toLowerCase().startsWith("zh") ? "zh" : "en";
+  return moment.locale().toLowerCase().startsWith("zh") ? "zh" : "en";
 }
 
 function text() {
@@ -272,7 +272,7 @@ class DropAsPathSettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "Drop as Path" });
+    new Setting(containerEl).setName("Drop as Path").setHeading();
     const labels = text();
 
     new Setting(containerEl)
