@@ -272,7 +272,6 @@ class DropAsPathSettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
-    new Setting(containerEl).setName("Drop as Path").setHeading();
     const labels = text();
 
     new Setting(containerEl)
