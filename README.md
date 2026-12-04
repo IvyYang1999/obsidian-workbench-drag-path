@@ -143,6 +143,10 @@ Before submitting to the Obsidian community plugin directory:
 - Make the repository public.
 - Submit the plugin to `obsidianmd/obsidian-releases`.
 
+## Support
+
+Ask questions or share feedback in the [Drop as Path Discord community](https://discord.gg/z8jURMXUZy).
+
 ## License
 
 MIT
