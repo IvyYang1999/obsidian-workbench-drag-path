@@ -46,6 +46,7 @@ const TEXT: Record<
     clipboardFallbackDesc: string;
     clipboardFallbackOn: string;
     clipboardFallbackOff: string;
+    discordCommunity: string;
     appendTrailingSpace: string;
     appendTrailingSpaceDesc: string;
   }
@@ -67,6 +68,7 @@ const TEXT: Record<
       "Also copy the dragged path text, for terminals that ignore drop text.",
     clipboardFallbackOn: "Drop as Path will also copy dragged paths.",
     clipboardFallbackOff: "Drop as Path clipboard fallback disabled.",
+    discordCommunity: "Discord community",
     appendTrailingSpace: "Append trailing space",
     appendTrailingSpaceDesc:
       "Useful when dragging paths into a command already being typed.",
@@ -86,6 +88,7 @@ const TEXT: Record<
     clipboardFallbackDesc: "同时复制拖拽路径文本，用于忽略拖放文本的终端。",
     clipboardFallbackOn: "Drop as Path 会同时复制拖拽路径。",
     clipboardFallbackOff: "Drop as Path 剪贴板兜底已关闭。",
+    discordCommunity: "Discord 社区",
     appendTrailingSpace: "追加尾随空格",
     appendTrailingSpaceDesc: "适合把路径拖入正在输入的命令后继续输入参数。",
   },
@@ -338,5 +341,7 @@ class DropAsPathSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           })
       );
+
+    containerEl.createEl("p").createEl("a", { text: labels.discordCommunity, href: "https://discord.gg/z8jURMXUZy" });
   }
 }
