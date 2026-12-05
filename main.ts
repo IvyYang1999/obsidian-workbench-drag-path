@@ -342,6 +342,9 @@ class DropAsPathSettingTab extends PluginSettingTab {
           })
       );
 
-    containerEl.createEl("p").createEl("a", { text: labels.discordCommunity, href: "https://discord.gg/z8jURMXUZy" });
+    const communities = containerEl.createEl("p");
+    communities.createEl("a", { text: labels.discordCommunity, href: "https://discord.gg/z8jURMXUZy" });
+    communities.appendText(" · ");
+    communities.createEl("a", { text: "Telegram", href: "https://t.me/+Kjo6wgSw_Vo5N2Rl" });
   }
 }

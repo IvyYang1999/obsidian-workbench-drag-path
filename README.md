@@ -145,7 +145,7 @@ Before submitting to the Obsidian community plugin directory:
 
 ## Support
 
-Ask questions or share feedback in the [Drop as Path Discord community](https://discord.gg/z8jURMXUZy).
+Ask questions or share feedback in the [Drop as Path Discord community](https://discord.gg/z8jURMXUZy) or [Telegram group](https://t.me/+Kjo6wgSw_Vo5N2Rl).
 
 ## License
 
